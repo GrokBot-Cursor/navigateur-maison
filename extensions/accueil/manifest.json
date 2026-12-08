@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "name": "Navigateur maison - accueil",
+  "version": "1.1.0",
+  "description": "Page Nouvel onglet du Navigateur maison (lot 4) : recherche, raccourcis, favoris, colonnes repliables, fenêtre privée Tor, emplacements des prochains modules.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoBAN9yNDDaLwFkR3zco4C/fzXRPJwxPtHylziHUa1Tt3lETXB7bqVmL/URi7ercowkearuy18fXruoq8daZUCOrdV51La7pEyRJM3l2qfL4VInREuJVh065rS9FH8CtotcNuD/e9EeDMXyzAGh0NqfSwv3hzxTZwc1IoUdvENifiFId2RcpdiF3G8KOmh0QRLmHcpu6rz69qCiVUDc316qrMbxruVD/fNPCHk9Cg0bvi/3kpy6SsQtM9sxr/ojdvNaDhzBXr+JrJKpXesjnxFag2WRVdsiJ8hNc+M9LdkW4oLFDnXcjIvH/so4LtylmFZZeNhrqAycLrwMCM1WVtuwIDAQAB",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "storage",
+    "topSites",
+    "bookmarks",
+    "favicon",
+    "declarativeNetRequest",
+    "management",
+    "tabs",
+    "cookies",
+    "history",
+    "sidePanel",
+    "downloads",
+    "nativeMessaging"
+  ],
+  "side_panel": {
+    "default_path": "historique-lateral.html"
+  },
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:9223/*",
+    "*://mafreebox.freebox.fr/*",
+    "*://192.168.1.254/*",
+    "*://x.com/*",
+    "*://*.x.com/*",
+    "*://twitter.com/*",
+    "*://*.twitter.com/*",
+    "*://*.amazon.fr/*",
+    "*://*.amazon.com/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "accueil.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:9223/perso/outils-audio-scripts/*",
+        "http://localhost:9223/perso/outils-audio-scripts/*"
+      ],
+      "js": [
+        "pont-outils-locaux.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://127.0.0.1:9223/perso/emulateur-retro/*",
+        "http://localhost:9223/perso/emulateur-retro/*"
+      ],
+      "js": [
+        "pont-retro.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.retrostic.com/*",
+        "https://retrostic.com/*"
+      ],
+      "js": [
+        "retrostic-auto.js"
+      ],
+      "all_frames": false,
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "accueil.html",
+        "accueil.css",
+        "accueil.js",
+        "etat-colonnes.js",
+        "icones/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icones/icone-16.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  }
+}
