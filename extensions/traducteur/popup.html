@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Traduction &amp; OCR</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="entete">
+    <div class="entete-icone">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="#ffffff" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1z"/></svg>
+    </div>
+    <div>
+      <h1>Traduction &amp; OCR</h1>
+      <div class="sous">Sous-titres · Pages · Images OCR</div>
+    </div>
+  </div>
+
+  <!-- Carte 1 : Sous-titres vidéo en direct -->
+  <div class="bloc">
+    <div class="ligne-toggle" style="margin-bottom:9px;">
+      <div class="titre-avec-ic">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h4M13 15h4M7 11h2M11 11h6"/></svg>
+        <div>
+          <div class="bloc-titre" style="margin:0;">Sous-titres vidéo en direct</div>
+          <div class="desc" id="desc-st" style="margin:2px 0 0 0;">Sous-titre et traduit les vidéos en français.</div>
+        </div>
+      </div>
+      <span id="badge-st" class="badge-etat off">OFF</span>
+    </div>
+    <button id="btn-toggle-st" class="btn plein" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <span>Démarrer le sous-titrage</span>
+    </button>
+  </div>
+
+  <!-- Carte 2 : Traduction de page en temps réel -->
+  <div class="bloc">
+    <div class="bloc-titre-ic">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
+      <span>Traduction de la page</span>
+    </div>
+    <div class="boutons">
+      <button id="btn-traduire" class="btn primaire" type="button">Traduire en français</button>
+      <button id="btn-original" class="btn" type="button">Original</button>
+    </div>
+    <a id="lien-gt-web" class="lien-web" href="#" target="_blank">Ouvrir dans Google Translate Web ↗</a>
+    <div id="statut-trad" class="statut"></div>
+  </div>
+
+  <!-- Carte 3 : Traduction OCR d'images + Auto détection & Auto-Lire -->
+  <div class="bloc">
+    <div class="bloc-titre-ic">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2"/></svg>
+      <span>Traduction OCR d'images</span>
+    </div>
+    <p class="desc">Détecte le texte dans les images et affiche la traduction française avec lecture vocale manuelle.</p>
+
+    <div class="boutons">
+      <button id="btn-traduire-ecran" class="btn primaire" type="button">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
+        <span>Traduire ici</span>
+      </button>
+      <button id="btn-traduire-zone" class="btn" type="button">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Zone</span>
+      </button>
+    </div>
+
+    <button id="btn-ocr-zone-fr" class="btn plein" type="button" style="margin-top:7px;" title="Capturer une zone de texte en français via OCR sans lancer de traduction">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="9" x2="14" y2="9"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
+      <span>Capturer texte FR (sans traduction)</span>
+    </button>
+
+    <div class="boutons" style="margin-top:7px;">
+      <button id="btn-ocr-auto" class="btn" type="button" aria-pressed="false" title="Détecter et traduire automatiquement les images affichées">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Auto : OFF</span>
+      </button>
+      <button id="btn-ocr-autolire" class="btn" type="button" aria-pressed="false" title="Lire automatiquement les bulles traduites avec ta voix FR choisie">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+        <span>Auto-Lire : OFF</span>
+      </button>
+    </div>
+
+    <button id="btn-ocr-menu-flottant" class="btn plein" type="button" style="margin-top:7px;">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1z"/></svg>
+      <span>Ouvrir le menu flottant OCR</span>
+    </button>
+
+    <div class="ocr-voix-box">
+      <div class="ocr-voix-titre">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1z"/></svg>
+        <span>Moteur OCR &amp; Traduction IA</span>
+      </div>
+      <select id="ocr-moteur-select" class="ocr-select" title="Choisir le moteur d'analyse et de traduction des images/bulles">
+        <option value="auto">✨ Auto (Gemini → Windows)</option>
+        <option value="gemini_web">🌐 Gemini Web (gemini.google.com/app)</option>
+        <option value="gemini_api">⚡ API Google Gemini (clé AI Studio)</option>
+        <option value="windows">🖥️ OCR Windows local (rapide)</option>
+      </select>
+      <div id="ocr-moteur-info" class="desc" style="margin:6px 0 0 0; font-size:10.5px;">Chargement du moteur OCR…</div>
+      <div style="display:flex; gap:5px; margin-top:7px; align-items:center;">
+        <input type="password" id="ocr-cle-gemini-input" autocomplete="new-password" placeholder="Clé API Google AI Studio (optionnel)…" style="flex:1; min-width:0; background:#323235; color:#fff; border:1px solid rgba(255,255,255,0.14); border-radius:9px; padding:5px 8px; font-size:11px; outline:none;">
+        <button type="button" id="btn-ocr-cle-sauver" class="ocr-pill" title="Enregistrer la clé API Gemini (chiffrée Windows DPAPI)">OK</button>
+        <button type="button" id="btn-ocr-cle-effacer" class="ocr-pill" hidden title="Supprimer la clé API Gemini enregistrée">✕</button>
+      </div>
+    </div>
+
+    <div class="ocr-voix-box">
+      <div class="ocr-voix-titre">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+        <span>4 Voix OCR — FR &amp; EN (manuel)</span>
+      </div>
+      <div class="ocr-voix-grille">
+        <label class="ocr-voix-champ">
+          <span class="champ-lbl"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><line x1="12" y1="13" x2="12" y2="21"/><line x1="9" y1="17.5" x2="15" y2="17.5"/></svg> Femme 1</span>
+          <select id="ocr-voix-femme1" class="ocr-select"></select>
+        </label>
+        <label class="ocr-voix-champ">
+          <span class="champ-lbl"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="4.8"/><line x1="13.6" y1="10.4" x2="20" y2="4"/><polyline points="15 4 20 4 20 9"/></svg> Homme 1</span>
+          <select id="ocr-voix-homme1" class="ocr-select"></select>
+        </label>
+        <label class="ocr-voix-champ">
+          <span class="champ-lbl"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><line x1="12" y1="13" x2="12" y2="21"/><line x1="9" y1="17.5" x2="15" y2="17.5"/></svg> Femme 2</span>
+          <select id="ocr-voix-femme2" class="ocr-select"></select>
+        </label>
+        <label class="ocr-voix-champ">
+          <span class="champ-lbl"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="4.8"/><line x1="13.6" y1="10.4" x2="20" y2="4"/><polyline points="15 4 20 4 20 9"/></svg> Homme 2</span>
+          <select id="ocr-voix-homme2" class="ocr-select"></select>
+        </label>
+      </div>
+      <div class="ocr-genre-defaut">
+        <span>Initiale :</span>
+        <button type="button" id="ocr-slot-femme1" class="ocr-pill actif" data-slot="femme1">♀1</button>
+        <button type="button" id="ocr-slot-femme2" class="ocr-pill" data-slot="femme2">♀2</button>
+        <button type="button" id="ocr-slot-homme1" class="ocr-pill" data-slot="homme1">♂1</button>
+        <button type="button" id="ocr-slot-homme2" class="ocr-pill" data-slot="homme2">♂2</button>
+      </div>
+    </div>
+    <div id="statut-img" class="statut"></div>
+  </div>
+
+  <!-- Carte 4 : Impression & Capture d'écran complète de la page -->
+  <div class="bloc">
+    <div class="bloc-titre-ic">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>Capture &amp; Imprimante</span>
+    </div>
+    <p class="desc">Capture toute la page internet (même si elle dépasse l'écran) en PNG, exporte en PDF ou imprime.</p>
+    <div class="boutons">
+      <button id="btn-capture-complete" class="btn primaire" type="button" title="Capturer toute la hauteur de la page en PNG dans Téléchargements">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>Page entière</span>
+      </button>
+      <button id="btn-imprimer-page" class="btn" type="button" title="Ouvrir la boîte d'impression sur cette page">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Imprimer</span>
+      </button>
+    </div>
+    <div class="boutons" style="margin-top:7px;">
+      <button id="btn-capture-pdf" class="btn" type="button" title="Enregistrer la page complète en PDF dans Téléchargements">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+        <span>Enregistrer en PDF</span>
+      </button>
+    </div>
+    <div id="statut-outils" class="statut"></div>
+    <div id="actions-capture" class="boutons" style="margin-top:6px; display:none;">
+      <button id="btn-ouvrir-capture" class="btn" type="button">Ouvrir</button>
+      <button id="btn-dossier-capture" class="btn" type="button">Dossier</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
