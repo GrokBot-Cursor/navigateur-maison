@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Navigateur maison - Tor (fenêtres privées)",
+  "version": "1.0.0",
+  "description": "Fait passer les fenêtres de navigation privée, et elles seules, par Tor (SOCKS 127.0.0.1:9150). Sans Tor, elles ne chargent rien.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtGZ3EnS36YO5I6X/4lY5Q3nC+e6ftP0HERONCm98c0m1MGEpPdimXV1A0TQTiIbGYHrvUVQ0mJxpKFMhXmCb12pp3SsOcQx1SprRoEknLnTCmZn2oC/dLl48yJuj7v+uEtbJHVrASLnkXUmkEC9TnsmGqPwDTUQIRXczC7EZq1CE2a4PfPKfkarPq0u0anoCCsLwllO2wtbcJBfoGKY+ebVk1veieiRhNhtK1ld70gMbeo0dXoZ801J3hfqlpXRX2B7QonOlOgQxysDwDKnc1lO0EkRex4ozLH3DeFstcLRRMsZxzay0tXJGOcHGsmcxU5RfsuGuus5YmSXPTGQ56wIDAQAB",
+  "minimum_chrome_version": "121",
+  "incognito": "split",
+  "permissions": [
+    "proxy",
+    "privacy",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://check.torproject.org/*",
+    "http://127.0.0.1:9223/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Tor : les fenêtres privées passent par Tor",
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png"
+    }
+  },
+  "icons": {
+    "16": "icones/icone-16.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  }
+}

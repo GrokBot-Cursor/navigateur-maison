@@ -1,0 +1,132 @@
+{
+  "manifest_version": 3,
+  "name": "Navigateur maison - thème sombre",
+  "version": "1.0.0",
+  "description": "Thème sombre noir et gris du Navigateur maison (lot 4).",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvCBBiXw7QYj9F7q5CHUIZa2OMIwJpGV9usfD6yP7glqiVM3FT2E0DdQ5r6h0Ge7X+9XNNie+Y7c/LKOtGEdbESo9zwmd2Uqv0ILLHKd8iVWAgP+ELZzL/ZkK1J9duk7pUDaC3HHHTc+mq0CSN5Yq/P02HwxPpakkkBa4CQ4sW2IbGy2KtgbMuQokGOLR26EpRP4ldW8ZtUG1k6kmN9LekmmXB14AW4y7Upq+SDE9Yv8CzT74mTUA20KL10L8X8OHA5v4QHiUNGZ1EG5Y3U+ck5by8EksFUt1Fi/XTBTC/lDd4BK4n1Y3S1kYpLTu33Hh3EdLJtOLDBxSJYNvk2XxlQIDAQAB",
+  "icons": {
+    "16": "icones/icone-16.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": [
+        0,
+        0,
+        0
+      ],
+      "frame_inactive": [
+        10,
+        10,
+        10
+      ],
+      "frame_incognito": [
+        20,
+        10,
+        30
+      ],
+      "frame_incognito_inactive": [
+        16,
+        8,
+        24
+      ],
+      "background_tab": [
+        0,
+        0,
+        0
+      ],
+      "background_tab_inactive": [
+        10,
+        10,
+        10
+      ],
+      "background_tab_incognito": [
+        20,
+        10,
+        30
+      ],
+      "toolbar": [
+        22,
+        24,
+        28
+      ],
+      "toolbar_text": [
+        231,
+        233,
+        234
+      ],
+      "toolbar_button_icon": [
+        231,
+        233,
+        234
+      ],
+      "tab_text": [
+        231,
+        233,
+        234
+      ],
+      "tab_background_text": [
+        113,
+        118,
+        123
+      ],
+      "tab_background_text_inactive": [
+        113,
+        118,
+        123
+      ],
+      "bookmark_text": [
+        231,
+        233,
+        234
+      ],
+      "omnibox_background": [
+        32,
+        35,
+        39
+      ],
+      "omnibox_text": [
+        231,
+        233,
+        234
+      ],
+      "ntp_background": [
+        0,
+        0,
+        0
+      ],
+      "ntp_text": [
+        231,
+        233,
+        234
+      ],
+      "ntp_link": [
+        29,
+        155,
+        240
+      ],
+      "ntp_header": [
+        47,
+        51,
+        54
+      ],
+      "button_background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "tints": {
+      "buttons": [
+        -1,
+        -1,
+        0.95
+      ]
+    },
+    "properties": {
+      "ntp_background_alignment": "bottom"
+    }
+  }
+}
