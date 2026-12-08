@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gestionnaire de Cookies — Navigateur maison</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Barre de filtre supérieure -->
+    <div class="barre-filtre">
+      <input type="search" id="champ-filtre" placeholder="Filtrer les cookies (Ctrl + F) — nom, valeur ou domaine..." autocomplete="off">
+      <label class="toggle-tous" title="Afficher les cookies de tous les sites du navigateur">
+        <input type="checkbox" id="chk-tous-sites">
+        <span>Tous les sites</span>
+      </label>
+    </div>
+
+    <!-- Tableau des cookies -->
+    <div class="table-wrap">
+      <table class="table-cookies">
+        <thead>
+          <tr>
+            <th class="col-chk"><input type="checkbox" id="chk-entete" title="Tout sélectionner / désélectionner"></th>
+            <th class="col-nom">Nom</th>
+            <th class="col-val">Valeur</th>
+            <th class="col-dom">Domaine</th>
+            <th class="col-path">Chemin</th>
+            <th class="col-exp">Expiration</th>
+            <th class="col-sz">Taille</th>
+            <th class="col-flag" title="HostOnly">H</th>
+            <th class="col-flag" title="HttpOnly">HO</th>
+            <th class="col-flag" title="Secure">S</th>
+            <th class="col-flag" title="SameSite">SS</th>
+          </tr>
+        </thead>
+        <tbody id="corps-cookies">
+          <tr><td colspan="11" class="vide">Chargement des cookies…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bandeau domaine + Nouveau / Importer -->
+    <div class="bandeau-domaine">
+      <div class="domaine-info">
+        <span id="lib-domaine">Domaine actif</span>
+        <span class="compteur" id="lib-compteur">(0)</span>
+        <span class="toast" id="msg-statut"></span>
+      </div>
+      <div class="domaine-actions">
+        <button type="button" class="btn-lien" id="btn-nouveau">+ Nouveau</button>
+        <button type="button" class="btn-lien" id="btn-importer">Importer</button>
+      </div>
+    </div>
+
+    <!-- Panneau d'édition du cookie sélectionné -->
+    <div class="editeur">
+      <div class="editeur-gauche">
+        <div class="champ-ligne">
+          <label for="ed-nom">Nom</label>
+          <input type="text" id="ed-nom" placeholder="Nom du cookie">
+        </div>
+        <div class="champ-ligne">
+          <label for="ed-domaine">Domaine</label>
+          <input type="text" id="ed-domaine" placeholder="exemple.com">
+        </div>
+        <div class="champ-ligne">
+          <label for="ed-chemin">Chemin</label>
+          <input type="text" id="ed-chemin" value="/" placeholder="/">
+        </div>
+        <div class="champ-ligne">
+          <label for="ed-samesite">SameSite</label>
+          <select id="ed-samesite">
+            <option value="unspecified">Non spécifié</option>
+            <option value="no_restriction">None (No Restriction)</option>
+            <option value="lax">Lax</option>
+            <option value="strict">Strict</option>
+          </select>
+        </div>
+        <div class="champ-ligne">
+          <label for="ed-exp-date">Expiration</label>
+          <div class="exp-champs">
+            <input type="date" id="ed-exp-date">
+            <input type="time" id="ed-exp-heure" step="1">
+          </div>
+        </div>
+        <div class="flags-grille">
+          <label><input type="checkbox" id="ed-hostonly"> HostOnly</label>
+          <label><input type="checkbox" id="ed-session"> Session</label>
+          <label><input type="checkbox" id="ed-secure"> Secure</label>
+          <label><input type="checkbox" id="ed-httponly"> HttpOnly</label>
+        </div>
+      </div>
+
+      <div class="editeur-droite">
+        <textarea id="ed-valeur" placeholder="Valeur du cookie..."></textarea>
+        <div class="barre-actions">
+          <button type="button" class="btn primary" id="btn-enregistrer">Enregistrer</button>
+          <button type="button" class="btn" id="btn-exporter">Exporter</button>
+          <button type="button" class="btn" id="btn-tout-sel">Tout</button>
+          <button type="button" class="btn" id="btn-aucun">Aucun</button>
+          <button type="button" class="btn" id="btn-reset">Réinit.</button>
+          <button type="button" class="btn danger" id="btn-supprimer">Supprimer</button>
+          <button type="button" class="btn" id="btn-agrandir" title="Ouvrir en plein écran dans un onglet">Agrandir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Importer -->
+  <div class="modale-fond" id="modale-import" hidden>
+    <div class="modale">
+      <div class="modale-entete">
+        <strong>Importer des cookies (JSON, Netscape cookies.txt ou Header Cookie)</strong>
+        <button type="button" class="btn-fermer" id="btn-fermer-import">✕</button>
+      </div>
+      <textarea id="zone-import-texte" placeholder="Collez ici vos cookies au format JSON (Cookie-Editor / EditThisCookie), Netscape cookies.txt, ou nom=valeur; nom2=valeur2..."></textarea>
+      <div class="modale-pied">
+        <label class="btn" style="cursor:pointer;">
+          📂 Charger un fichier
+          <input type="file" id="input-import-fichier" accept=".json,.txt" hidden>
+        </label>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" id="btn-annuler-import">Annuler</button>
+          <button type="button" class="btn primary" id="btn-valider-import">Importer les cookies</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Exporter -->
+  <div class="modale-fond" id="modale-export" hidden>
+    <div class="modale">
+      <div class="modale-entete">
+        <strong>Exporter les cookies (<span id="export-nb">0</span>)</strong>
+        <button type="button" class="btn-fermer" id="btn-fermer-export">✕</button>
+      </div>
+      <div class="export-formats">
+        <button type="button" class="btn primary" id="btn-fmt-json">JSON (Standard)</button>
+        <button type="button" class="btn" id="btn-fmt-netscape">Netscape (cookies.txt)</button>
+        <button type="button" class="btn" id="btn-fmt-header">Header Cookie</button>
+      </div>
+      <textarea id="zone-export-texte" readonly></textarea>
+      <div class="modale-pied">
+        <span id="export-msg" class="toast"></span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" id="btn-copier-export">📋 Copier</button>
+          <button type="button" class="btn primary" id="btn-dl-export">⬇ Télécharger</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

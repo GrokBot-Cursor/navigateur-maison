@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Navigateur maison - module démo",
+  "version": "1.0.0",
+  "description": "Module de démonstration du lot 2 : affiche sa version sur son badge. Sert à tester le chargement et le rechargement automatique des modules.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0LwkNF0FAVxS5s+oH8RJz0G67S/crL/iNRfkZXjJeCJbIVoThDe9HJg4SYOFsCUqygUF0E1zIh/9LmLLHylWSdCgBkYofcQceg97Dhi/o6vuDwJbqi+2kghNJGvp+i+mKMSWCnOy2XqWibV2Gn+KncS6oE+6BQRsQRYdWq4QbjPU6YlHzdQVESe2W1WW+HIegMtRQDAd3z4J5NQSKE6UM0M9WXIvtd4PRkOgo7dD+G/Jw8UiV1F9tOECgzmPUxQSY7tbfaLe63VWvXEhLM4dUF+nImVh5Q+lNC17E2QYK/cuIIRfxCILgZZmiM+hG0rDrzML03ddND3H9qnHqnTXbQIDAQAB",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Module démo",
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png"
+    }
+  },
+  "icons": {
+    "16": "icones/icone-16.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  }
+}
