@@ -1,0 +1,11 @@
+{
+  "complete": false,
+  "date_completion": null,
+  "etapes": {
+    "profil": false,
+    "freebox": false,
+    "gemini": false,
+    "spotify": false,
+    "tmdb": false
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "listes": [
+    {
+      "nom": "easylist",
+      "titre": "EasyList (pubs, international)",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "active": true
+    },
+    {
+      "nom": "easyprivacy",
+      "titre": "EasyPrivacy (pisteurs)",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "active": true
+    },
+    {
+      "nom": "liste-fr",
+      "titre": "Liste FR (pubs des sites français)",
+      "url": "https://easylist-downloads.adblockplus.org/liste_fr.txt",
+      "active": true
+    },
+    {
+      "nom": "adguard-francais",
+      "titre": "AdGuard Français",
+      "url": "https://filters.adtidy.org/extension/chromium/filters/16.txt",
+      "active": true
+    },
+    {
+      "nom": "adguard-base",
+      "titre": "AdGuard Base (très grosse, désactivée par défaut)",
+      "url": "https://filters.adtidy.org/extension/chromium/filters/2.txt",
+      "active": false
+    },
+    {
+      "nom": "perso",
+      "titre": "Mes règles perso",
+      "fichier": "config/bloqueur-perso.txt",
+      "active": true
+    }
+  ],
+  "maj_auto": true,
+  "maj_toutes_les_heures": 24,
+  "max_regles_blocage": 150000,
+  "max_regles_exceptions": 30000,
+  "max_selecteurs_generiques": 30000,
+  "taille_max_liste_mo": 20
+}

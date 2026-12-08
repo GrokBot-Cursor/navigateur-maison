@@ -1,0 +1,10 @@
+! Mes règles perso pour le bloqueur de pub du Navigateur maison
+! Syntaxe Adblock Plus / AdGuard, une règle par ligne. Exemples :
+!   ||pub.exemple.fr^                 bloque un domaine et ses sous-domaines
+!   @@||exemple.fr/utile.js           autorise une adresse
+!   exemple.fr##.encart-pub           masque un élément sur un site
+!   ##.banniere-pub                   masque un élément partout
+! Le service les applique tout seul quelques secondes après l'enregistrement du fichier.
+! Autoriser le chargement normal du widget de vérification Cloudflare (Turnstile)
+@@||challenges.cloudflare.com^
+@@/cdn-cgi/challenge-platform/
