@@ -1,0 +1,19 @@
+# Binaires et données lourdes (fournis par l'installateur de la Release)
+bin/
+tor/
+wireguard/
+extensions-webstore/
+extensions-webstore-cyberghost/
+
+# Fichiers locaux, sauvegardes et secrets : jamais dans Git
+*.bak*
+perso-local*
+*.local.cmd
+*.dpapi
+secrets/
+profil*/
+logs/
+tmp/
+__pycache__/
+*.pyc
+.venv/
