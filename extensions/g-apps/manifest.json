@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Navigateur maison - G Apps",
+  "version": "1.0.0",
+  "description": "Lanceur rapide d'applications web (style G Apps) à côté de la barre d'adresse et bulle « Ouvrir dans l'appli » sur vos sites web.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlNrz7g99OVcGw0Qso3KMnVM2EKBnLnwKpVgHRafC/vuPIVya8EX8awVO3+JJwflrwcZUnJswZNh7E1MIalnkG1s0gkQKCGRsHWaF1h2Z6EEdSMCGtZBaWFS/9ID38yhT7snF8PNhr/7Bsqtv6WxKpGCk2DM3t9dLXU5LFKyEbejkjc9CuN2bCz7R3aXn+f3F7fXdnEk8Rs4WR+YMl+hC2+BVmDG8ICIcYHE0QQ0XJCxZl+Hx+hvRI6vBv0L2U8WQaCki7gvzHGOzqlxjJFu2GOVldb2rj7gxeYhLHpAgSnl63Q/9C6/mqlthsM868TVcsydnKgipGnIaHB+4HwFoUQIDAQAB",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "storage",
+    "tabs",
+    "windows",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "G Apps — Lanceur d'applications",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png",
+      "48": "icones/icone-48.png",
+      "128": "icones/icone-128.png"
+    }
+  },
+  "icons": {
+    "16": "icones/icone-16.png",
+    "32": "icones/icone-32.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "apps-defaut.js",
+        "bulle-appli.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "externally_connectable": {
+    "ids": [
+      "ljlecnmpmcickenhdabllecfopmnnnnj"
+    ]
+  }
+}
