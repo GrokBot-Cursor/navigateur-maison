@@ -1,0 +1,86 @@
+{
+  "manifest_version": 3,
+  "name": "Navigateur maison - bloqueur de pub",
+  "version": "1.1.0",
+  "description": "Bloqueur de pub et de pisteurs maison (lot 3) : listes de filtres gratuites (EasyList, EasyPrivacy, listes françaises, règles perso) converties en règles declarativeNetRequest, masquage d'éléments, liste blanche par site, compteur par site.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmvFifETg93PSdxw/K6WyWZJHBWbssUkEr1LAhzrQw4jr2qMbouZ5XhgqTLj/TfO/qOScf6q8VtGLUqfS20VPMyPWMu3wo/+UmXVLAkA0OZbRWIpe+lhnO9xbZURlHog4+0+b6hAWagLidFPplqbcakcA5A3GszZMq9Abz40OiGclxUBcAI3KjuxHwa+EzlqlJFYm8IwL/avtrazHOOfCrJNAavxrm8COoleea8sfLCHvW0RRKA2h/DDv9nILqn+Qql1GSx/EkMN9HOdDr1CbGNaOyy6LyoVaoeywnW8B27tCRl426tqLYktyDEo21bNzBvTaeX33l5gu78SqCl6zlwIDAQAB",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "scripting",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Bloqueur de pub",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png"
+    }
+  },
+  "icons": {
+    "16": "icones/icone-16.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "blocage_1",
+        "enabled": true,
+        "path": "genere/blocage_1.json"
+      },
+      {
+        "id": "blocage_2",
+        "enabled": true,
+        "path": "genere/blocage_2.json"
+      },
+      {
+        "id": "blocage_3",
+        "enabled": true,
+        "path": "genere/blocage_3.json"
+      },
+      {
+        "id": "blocage_4",
+        "enabled": true,
+        "path": "genere/blocage_4.json"
+      },
+      {
+        "id": "blocage_5",
+        "enabled": true,
+        "path": "genere/blocage_5.json"
+      },
+      {
+        "id": "exceptions",
+        "enabled": true,
+        "path": "genere/exceptions.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "cosmetique.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "externally_connectable": {
+    "ids": [
+      "ljlecnmpmcickenhdabllecfopmnnnnj"
+    ]
+  }
+}
