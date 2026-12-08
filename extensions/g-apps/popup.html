@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>G Apps</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="cadre">
+    <!-- Barre de recherche façon Photo 1 -->
+    <div class="barre-recherche">
+      <svg class="ic-loupe" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+      </svg>
+      <input id="champ-recherche" type="text" placeholder="Rechercher et lancer" autocomplete="off" autofocus>
+      <button id="btn-effacer-recherche" class="btn-ic-mini" type="button" title="Effacer" hidden>✕</button>
+      <button id="btn-reglages" class="btn-reglages" type="button" title="Gérer les applications et réglages" aria-label="Réglages">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Action rapide sur l'onglet actif (style pilule Photo 2) -->
+    <div id="bandeau-onglet" class="bandeau-onglet" hidden>
+      <button id="btn-ouvrir-onglet-appli" class="pilule-appli-rapide" type="button" title="Ouvrir l'onglet actuel en fenêtre Appli dédiée">
+        <span id="ic-onglet-actif" class="ic-onglet-actif"></span>
+        <span class="txt-pilule">Ouvrir dans l'appli</span>
+      </button>
+      <button id="btn-ouvrir-onglet-chrome" class="btn-ajouter-rapide" type="button" title="Ouvrir cet onglet dans Google Chrome officiel" hidden style="display:none">Chrome</button>
+      <button id="btn-ouvrir-onglet-edge" class="btn-ajouter-rapide" type="button" title="Ouvrir cet onglet dans Microsoft Edge (même démarrage que les plateformes)">Edge</button>
+      <button id="btn-ajouter-onglet" class="btn-ajouter-rapide" type="button" title="Ajouter ce site à G Apps">+ Ajouter</button>
+    </div>
+
+    <!-- Vue principale : grille 3 colonnes -->
+    <main id="vue-grille" class="vue-grille">
+      <div id="grille-apps" class="grille-apps"></div>
+      <div id="vide-recherche" class="vide-recherche" hidden>Aucune application trouvée.</div>
+    </main>
+
+    <!-- Vue réglages et gestion -->
+    <section id="vue-reglages" class="vue-reglages" hidden>
+      <div class="entete-reglages">
+        <strong>Réglages & Applications</strong>
+        <button id="btn-retour-grille" class="btn-pilule-mini" type="button">← Retour</button>
+      </div>
+
+      <div class="bloc-reglage">
+        <label class="ligne-switch">
+          <span>Bulle « Ouvrir dans l'appli » sur les sites</span>
+          <input id="opt-bulle-active" type="checkbox">
+        </label>
+        <label class="ligne-select">
+          <span>Afficher la bulle sur</span>
+          <select id="opt-bulle-portee">
+            <option value="apps">Sites de G Apps uniquement</option>
+            <option value="tous">Tous les sites web</option>
+          </select>
+        </label>
+        <label class="ligne-select">
+          <span>Clic sur une appli</span>
+          <select id="opt-mode-defaut">
+            <option value="appli">Fenêtre Appli dédiée</option>
+            <option value="onglet">Nouvel onglet</option>
+          </select>
+        </label>
+        <label class="ligne-switch">
+          <span>Fermer l'onglet source au passage en Appli</span>
+          <input id="opt-fermer-source" type="checkbox">
+        </label>
+      </div>
+
+      <form id="form-app" class="bloc-reglage">
+        <div class="titre-bloc" id="titre-form-app">Ajouter une application</div>
+        <input id="edit-id" type="hidden">
+        <input id="edit-nom" type="text" placeholder="Nom (ex. YouTube, Notion…)" required>
+        <input id="edit-url" type="text" placeholder="URL (ex. https://www.youtube.com)" required>
+        <div class="ligne-actions-form">
+          <select id="edit-mode">
+            <option value="auto">Mode : Par défaut</option>
+            <option value="appli">Mode : Fenêtre Appli</option>
+            <option value="onglet">Mode : Nouvel onglet</option>
+          </select>
+          <button type="submit" class="btn-blanc" id="btn-sauver-app">Enregistrer</button>
+          <button type="button" class="btn-pilule-mini" id="btn-annuler-edit" hidden>Annuler</button>
+        </div>
+      </form>
+
+      <div class="bloc-reglage">
+        <div class="titre-bloc-ligne">
+          <span class="titre-bloc">Applications installées (<span id="nb-apps">0</span>)</span>
+          <button id="btn-reinitialiser" class="btn-texte-discret" type="button" title="Restaurer les 15 apps par défaut">Réinitialiser</button>
+        </div>
+        <div id="liste-gestion-apps" class="liste-gestion-apps"></div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <script src="apps-defaut.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
