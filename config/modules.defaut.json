@@ -1,0 +1,6 @@
+{
+  "modules": {
+    "demo": { "actif": true },
+    "scripts": { "actif": true }
+  }
+}

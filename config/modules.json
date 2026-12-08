@@ -1,0 +1,14 @@
+{
+  "modules": {
+    "demo": { "actif": true },
+    "scripts": { "actif": true },
+    "traducteur": { "actif": true },
+    "cookies": { "actif": true },
+    "g-apps": { "actif": true },
+    "soustitres": { "actif": true },
+    "ocr": { "actif": false },
+    "capture": { "actif": false },
+    "capture-pleine-page": { "actif": true },
+    "capture-imprimer": { "actif": true }
+  }
+}
