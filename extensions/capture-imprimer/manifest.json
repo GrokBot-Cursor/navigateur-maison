@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Imprimer & PDF",
+  "version": "1.2.1",
+  "description": "Imprime la page ou un PDF directement sur votre imprimante réelle, ouvre le dialogue Windows ou enregistre la page en PDF.",
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "🖨️ Imprimer & PDF",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png",
+      "48": "icones/icone-48.png",
+      "128": "icones/icone-128.png"
+    }
+  }
+}

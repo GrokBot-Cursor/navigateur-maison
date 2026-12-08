@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Imprimer &amp; PDF</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="imp-boite">
+    <div class="imp-entete">
+      <div class="imp-titre-wrap">
+        <span class="imp-icone" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+        </span>
+        <div>
+          <div class="imp-titre">Imprimer, PDF &amp; Capture</div>
+          <div class="imp-sous-titre" id="imp-url-page">Page courante</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="imp-champ">
+      <div class="imp-label-ligne">
+        <label for="select-imprimante">Imprimante</label>
+        <span id="badge-reelle" class="imp-badge" hidden>Réelle</span>
+      </div>
+      <div class="imp-select-ligne">
+        <select id="select-imprimante" class="imp-controle" aria-label="Choisir une imprimante">
+          <option value="">Chargement des imprimantes…</option>
+        </select>
+        <button type="button" id="btn-rafraichir-imp" class="imp-btn-mini" title="Actualiser la liste des imprimantes" aria-label="Actualiser">↻</button>
+      </div>
+    </div>
+
+    <div class="imp-grille-2">
+      <div class="imp-champ">
+        <label for="select-orientation">Orientation</label>
+        <select id="select-orientation" class="imp-controle">
+          <option value="portrait">Portrait</option>
+          <option value="paysage">Paysage</option>
+        </select>
+      </div>
+      <div class="imp-champ">
+        <label for="select-couleur">Couleur</label>
+        <select id="select-couleur" class="imp-controle">
+          <option value="couleur">Couleur</option>
+          <option value="nb">Noir &amp; Blanc</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="imp-grille-3">
+      <div class="imp-champ">
+        <label for="input-copies">Copies</label>
+        <input id="input-copies" class="imp-controle" type="number" min="1" max="99" value="1">
+      </div>
+      <div class="imp-champ">
+        <label for="select-format">Format</label>
+        <select id="select-format" class="imp-controle">
+          <option value="A4">A4</option>
+          <option value="Letter">Letter</option>
+          <option value="A3">A3</option>
+        </select>
+      </div>
+      <div class="imp-champ">
+        <label for="input-pages">Pages</label>
+        <input id="input-pages" class="imp-controle" type="text" placeholder="Toutes (ex: 1-3)" maxlength="40">
+      </div>
+    </div>
+
+    <label class="imp-case">
+      <input type="checkbox" id="chk-arriere-plan" checked>
+      <span>Inclure les images et couleurs d'arrière-plan</span>
+    </label>
+
+    <label class="imp-case">
+      <input type="checkbox" id="chk-page-complete" checked>
+      <span>Imprimer toute la page (défilement haut/bas &amp; gauche/droite)</span>
+    </label>
+
+    <button type="button" id="btn-imprimer-direct" class="imp-btn imp-btn-principal">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      <span>Imprimer sur l'imprimante</span>
+    </button>
+
+    <button type="button" id="btn-enregistrer-pdf" class="imp-btn imp-btn-pdf" title="Enregistrer la page ou le document actif en PDF dans Téléchargements">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <span>Enregistrer en PDF</span>
+    </button>
+
+    <button type="button" id="btn-capture-png" class="imp-btn imp-btn-pdf" title="Capturer toute la page internet en image PNG haute définition dans Téléchargements">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      <span>Capture page entière (PNG)</span>
+    </button>
+
+    <div class="imp-actions-sec">
+      <button type="button" id="btn-dialogue-windows" class="imp-btn imp-btn-secondaire" title="Ouvre la fenêtre d'impression native de Windows">
+        Dialogue Windows
+      </button>
+      <button type="button" id="btn-apercu-chrome" class="imp-btn imp-btn-secondaire" title="Ouvre l'aperçu avant impression Chromium (Ctrl+P)">
+        Aperçu navigateur
+      </button>
+    </div>
+
+    <div id="imp-statut" class="imp-statut" hidden></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

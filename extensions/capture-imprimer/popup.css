@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 334px;
+  background: #141518;
+  color: #f4f4f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+}
+
+.imp-boite {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.imp-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #262930;
+}
+
+.imp-titre-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.imp-icone {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #1e2128;
+  border: 1px solid #2f3336;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.imp-titre {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.imp-sous-titre {
+  font-size: 10.5px;
+  color: #9ca3af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 258px;
+}
+
+.imp-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.imp-champ label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #d1d5db;
+}
+
+.imp-label-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.imp-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f1419;
+}
+
+.imp-badge.virtuelle {
+  background: #232730;
+  color: #d1d5db;
+  border: 1px solid #353a45;
+}
+
+.imp-select-ligne {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.imp-controle {
+  width: 100%;
+  background: #0d0f12;
+  color: #f4f4f5;
+  border: 1px solid #2f3336;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  outline: none;
+}
+
+.imp-controle:focus {
+  border-color: #ffffff;
+}
+
+.imp-btn-mini {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #1c1f25;
+  color: #f4f4f5;
+  border: 1px solid #2f3336;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.imp-btn-mini:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.imp-grille-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.imp-grille-3 {
+  display: grid;
+  grid-template-columns: 72px 76px 1fr;
+  gap: 8px;
+}
+
+.imp-case {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #d1d5db;
+  cursor: pointer;
+}
+
+.imp-case input {
+  accent-color: #ffffff;
+}
+
+.imp-btn {
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, opacity 0.14s;
+}
+
+.imp-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.imp-btn-principal {
+  width: 100%;
+  background: #ffffff;
+  color: #0f1419;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.imp-btn-principal:hover:not(:disabled) {
+  background: #e5e7eb;
+}
+
+.imp-btn-pdf {
+  width: 100%;
+  background: #20242d;
+  color: #ffffff;
+  border: 1px solid #4b5563;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.imp-btn-pdf:hover:not(:disabled) {
+  background: #2a2f3a;
+  border-color: #ffffff;
+}
+
+.imp-actions-sec {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.imp-btn-secondaire {
+  background: #1b1e24;
+  color: #e5e7eb;
+  border: 1px solid #2f3336;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.imp-btn-secondaire:hover:not(:disabled) {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.imp-statut {
+  font-size: 11.5px;
+  line-height: 1.4;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #1b1e24;
+  border: 1px solid #2f3336;
+  color: #e5e7eb;
+}
+
+.imp-statut-ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.imp-statut-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.imp-lien-action {
+  background: #0d0f12;
+  color: #ffffff;
+  border: 1px solid #3f4654;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.imp-lien-action:hover {
+  border-color: #ffffff;
+  background: #252a34;
+}
+
+.imp-statut.succes {
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.imp-statut.erreur {
+  border-color: #ef4444;
+  color: #fca5a5;
+}
