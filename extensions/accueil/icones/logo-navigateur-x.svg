@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Logo du Navigateur maison : X blanc à double trait sur fond noir (dessin maison, pas le fichier de marque de X) -->
+  <rect width="256" height="256" rx="56" fill="#000"/>
+  <path d="M190 52L66 204" stroke="#fff" stroke-width="15" stroke-linecap="butt"/>
+  <path d="M56 52H104L200 204H152Z" fill="#000" stroke="#fff" stroke-width="11" stroke-linejoin="miter"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="corpsAimantNB" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4b5563"/>
+      <stop offset="18%" stop-color="#9ca3af"/>
+      <stop offset="35%" stop-color="#e2e8f0"/>
+      <stop offset="70%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="profondeur3D" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="polesAimantNB" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="25%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="75%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="hautPoles" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Corps principal en U (forme fer à cheval) -->
+  <path d="M5 11 L10.5 11 L10.5 18 C10.5 21.5 12.8 23.5 16 23.5 C19.2 23.5 21.5 21.5 21.5 18 L21.5 11 L27 11 L27 18 C27 25.5 22 29.5 16 29.5 C10 29.5 5 25.5 5 18 Z" fill="url(#corpsAimantNB)" stroke="#1e293b" stroke-width="0.75" stroke-linejoin="round"/>
+
+  <!-- Profondeur / biseau intérieur 3D (comme sur l'image 2) -->
+  <path d="M10.5 18 C10.5 21.5 12.8 23.5 16 23.5 C19.2 23.5 21.5 21.5 21.5 18 C21 20.2 18.8 22 16 22 C13.2 22 11 20.2 10.5 18 Z" fill="url(#profondeur3D)" opacity="0.85"/>
+
+  <!-- Pôle gauche : corps métallique argenté -->
+  <rect x="5" y="3.5" width="5.5" height="7.5" fill="url(#polesAimantNB)" stroke="#1e293b" stroke-width="0.75"/>
+  <polygon points="5,3.5 6,2.2 9.5,2.2 10.5,3.5" fill="url(#hautPoles)" stroke="#1e293b" stroke-width="0.6"/>
+
+  <!-- Pôle droit : corps métallique argenté -->
+  <rect x="21.5" y="3.5" width="5.5" height="7.5" fill="url(#polesAimantNB)" stroke="#1e293b" stroke-width="0.75"/>
+  <polygon points="21.5,3.5 22.5,2.2 26,2.2 27,3.5" fill="url(#hautPoles)" stroke="#1e293b" stroke-width="0.6"/>
+
+  <!-- Ligne de séparation nette entre pôles argentés et corps sombre -->
+  <line x1="5" y1="11" x2="10.5" y2="11" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="21.5" y1="11" x2="27" y2="11" stroke="#0f172a" stroke-width="0.9"/>
+
+  <!-- Reflets spéculaires verticaux -->
+  <line x1="7" y1="4" x2="7" y2="21" stroke="rgba(255,255,255,0.45)" stroke-width="0.7" stroke-linecap="round"/>
+  <line x1="23.5" y1="4" x2="23.5" y2="21" stroke="rgba(255,255,255,0.45)" stroke-width="0.7" stroke-linecap="round"/>
+</svg>
