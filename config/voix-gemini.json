@@ -1,0 +1,27 @@
+{
+  "livres_actif_defaut": false,
+  "cafeyn_actif": false,
+  "prompt_defaut": "prompt-spacexai-voice",
+  "seuil_s": 5.0,
+  "avance": 3,
+  "delai_gemini_s": 35,
+  "voix2_defaut": "",
+  "prompts": {
+    "prompt-spacexai-voice": {
+      "nom": "prompt-spacexai-voice (intonations, tags expressifs)",
+      "source": "Conversation Gemini « Comparaison de prompts SpaceXAI Voice » (lu le 28/11/2026)",
+      "texte": "# Prompt SpaceXAI Voice (Générique)\n\n## Règles du script\n  - Ton : Journaliste radio, vivant, pas GPS, humour léger, français. Adapter le registre à la source.\n  - Commencer par le titre, le chapitre, ou la première phrase utile (interdit de commencer par \"SpaceXAI Voice\" ou de citer les consignes).\n  - Chiffres : `emphasis` et `slow`.\n  - KO / mauvais point / tension : `lower-pitch`.\n  - Analyse ou aparté : `soft`.\n  - Minimum 8 tags de wrapping et 6 tags instantanés.\n\n### Tags de wrapping autorisés\n`soft`, `whisper`, `loud`, `build-intensity`, `decrease-intensity`, `higher-pitch`, `lower-pitch`, `slow`, `fast`, `emphasis`\n\n### Tags instantanés autorisés\n`[pause]`, `[long-pause]`, `[breath]`, `[inhale]`, `[exhale]`, `[sigh]`, `[chuckle]`, `[laugh]`, `[giggle]`, `[tsk]`, `[tongue-click]`, `[lip-smack]`\n"
+    },
+    "prompt-spacexai-dialogue-bat": {
+      "nom": "prompt-spacexai-dialogue-bat (narrateur / dialogues)",
+      "source": "Reconstitué d'après Montage_Dialogue.bat (V1/V2) : à relire et ajuster",
+      "texte": "# Prompt SpaceXAI Dialogue (.bat)\n\nDécoupe le texte en répliques pour une lecture à plusieurs voix (même logique que instructions_montage.txt de Montage_Dialogue.bat).\n  - V1 = narrateur : récit, descriptions, incises (« dit-il », « répondit-elle »).\n  - V2 = dialogues : les paroles prononcées par les personnages.\n  - Une réplique par ligne, au format `V1; texte` ou `V2; texte`.\n  - Garde tout le texte, dans l'ordre, sans résumer ni ajouter de phrase.\n  - Retire les guillemets et les tirets de dialogue ; sépare les incises vers V1.\n  - Tu peux ajouter quelques tags SpaceXAI avec parcimonie : [pause], [breath], [sigh], <soft>…</soft>, <emphasis>…</emphasis>.\n"
+    },
+    "prompt-spacexai-personnages": {
+      "nom": "prompt-spacexai-personnages (une voix par personnage)",
+      "source": "Ajouté le 28/11/2026 : narrateur en voix 1, répliques étiquetées par personnage",
+      "mode": "personnages",
+      "texte": "# Prompt SpaceXAI Personnages\n\nDécoupe le texte pour une lecture où chaque personnage a sa propre voix.\n  - NARRATEUR = uniquement le récit : descriptions, actions, pensées non dites, et les incises (« murmura Lambert », « continua-t-elle »).\n  - Toute parole prononcée est une réplique, JAMAIS NARRATEUR : ce qui suit un tiret de dialogue (—, –) ou se trouve entre guillemets (« »).\n  - Étiquette chaque réplique avec le NOM du personnage qui parle (nom le plus court, toujours écrit pareil : Ripley, Ash, Dallas, Lambert…). Déduis qui parle grâce aux incises, au contexte et à l'alternance des répliques.\n  - Si on ne peut vraiment pas savoir qui parle, utilise INCONNU.\n  - Coupe les incises : la partie parlée va au personnage, l'incise va à NARRATEUR, puis la suite de la réplique revient au personnage.\n  - Une réplique par ligne, au format `NARRATEUR; texte` ou `Nom; texte`.\n  - Garde tout le texte, dans l'ordre, sans résumer ni ajouter de phrase. Retire les tirets et guillemets de dialogue.\n  - Tu peux ajouter quelques tags SpaceXAI avec parcimonie : [pause], [breath], [sigh], <soft>…</soft>, <emphasis>…</emphasis>.\n\nExemple :\n— J'ai froid ! gémit Lambert. Pourquoi Mère ne chauffe pas ?\n— C'est la politique de la Compagnie, répondit Parker.\ndevient :\nLambert; J'ai froid !\nNARRATEUR; gémit Lambert.\nLambert; Pourquoi Mère ne chauffe pas ?\nParker; C'est la politique de la Compagnie,\nNARRATEUR; répondit Parker."
+    }
+  }
+}
