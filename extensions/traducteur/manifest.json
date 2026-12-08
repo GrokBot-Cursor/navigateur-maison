@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Navigateur maison - Traduction & Sous-titres FR",
+  "version": "1.2.0",
+  "description": "Traduction en temps réel avec Google Translate, traduction visuelle de zones d'images (OCR -> FR), sous-titres vidéo traduits en direct et relais suivi prix Amazon.",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://translate.googleapis.com/*",
+    "https://api.mymemory.translated.net/*",
+    "http://127.0.0.1:9223/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Traduire en français & Sous-titres vidéo",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png",
+      "48": "icones/icone-48.png",
+      "128": "icones/icone-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icones/icone-16.png",
+    "32": "icones/icone-32.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  }
+}
