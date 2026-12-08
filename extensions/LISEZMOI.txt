@@ -1,0 +1,10 @@
+Dossier des modules du Navigateur maison (extensions décompressées, une par sous-dossier avec un manifest.json).
+- Les modules actifs sont chargés au lancement (option --load-extension). Pour en désactiver un : config\modules.json ou la route /modules/activer.
+- Mets un champ "key" (clé publique, pas secrète) dans le manifest : l'identifiant du module reste alors fixe, et le service peut le recharger à chaud.
+- Quand un fichier d'un module change, le service le recharge tout seul (le service active lui-même le mode développeur nécessaire, via chrome://extensions).
+- demo\ : module de démonstration du lot 2. Il affiche sa version sur son badge.
+- bloqueur\ : bloqueur de pub du lot 3. Son sous-dossier genere\ est rempli par le service (listes de filtres converties) : ne pas le modifier à la main, il est recréé.
+- accueil\ : page d'accueil maison du lot 4 (remplace le Nouvel onglet). Ses réglages (raccourcis, moteur, colonnes repliées) sont gardés dans le navigateur.
+- theme\ : thème sombre du lot 4. Un thème n'apparaît pas dans chrome://extensions (il est visible dans Paramètres > Apparence). Une modification est prise en compte au prochain lancement du navigateur.
+- _metadata\ (dans chaque module) : écrit par Chromium lui-même, ignoré par le service et par Git. Ne pas y toucher.
+- tor\ : lot 4b. Fait passer toutes les fenêtres de navigation privée (et elles seules) par Tor. Mode « split » : une instance du module tourne dans les fenêtres privées et y règle le proxy. Le service l'autorise lui-même en navigation privée. Le désactiver = fenêtres privées sans Tor.
