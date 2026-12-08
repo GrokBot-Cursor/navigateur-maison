@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Livres · Lecteur maison</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="icones/logo-livres-l.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/livres-l-32.png">
+<link rel="stylesheet" href="livres.css">
+<script src="perso-local.js"></script>
+</head>
+<body>
+<div class="lv-progression" aria-hidden="true"><div class="lv-progression-barre" id="lv-barre"></div></div>
+
+<header class="lv-entete">
+  <!-- Home complètement à gauche, puis les flèches (<, ↑, ∨) toutes côte à côte -->
+  <button class="lv-rond dock-btn-entete" type="button" id="dk-accueil" title="Accueil du navigateur" aria-label="Accueil"><span class="dk-ic" id="dk-accueil-ic"></span></button>
+  <div class="lv-nav-fleches" role="group" aria-label="Navigation">
+    <button class="lv-rond" type="button" id="lv-retour" title="Retour à la bibliothèque" aria-label="Retour">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="lv-rond" type="button" id="lv-haut-maison" title="Début du livre" aria-label="Début du livre" hidden>
+      <!-- ancienne icône maison conservée en commentaire : <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11V10.5"/><path d="M10 20v-6h4v6"/></svg> -->
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6"/><path d="M6 11.5 12 5.5l6 6"/></svg>
+    </button>
+    <button class="lv-rond dock-btn-entete" type="button" id="dk-prec" title="Chapitre précédent (←)" hidden><span class="dk-ic" id="dk-prec-ic"></span></button>
+    <button class="lv-rond dock-btn-entete lv-livre-seul" type="button" id="dk-suiv" title="Chapitre suivant"><span class="dk-ic" id="dk-suiv-ic"></span></button>
+  </div>
+  <span class="lv-pilule-titre" id="lv-titre">LIVRES</span>
+  <span class="lv-date" id="lv-sous-titre"></span>
+  <span class="lv-auteur-barre" id="lv-auteur-barre" hidden></span>
+  <!-- Boutons de lecture intégrés directement au centre de la barre marron (sans encadrement) -->
+  <div class="dock-vert dock-haut" id="lv-dock" hidden>
+    <button class="dock-btn dock-replier" type="button" id="dk-replier" title="Replier la barre" aria-label="Replier la barre" aria-expanded="true" hidden><span class="dk-ic" id="dk-replier-ic"></span></button>
+    <button class="dock-btn play-main" type="button" id="dk-lecture" title="Lecture / pause"><span class="dk-ic" id="dk-lecture-ic"></span><span class="dock-tag" id="dk-lecture-tag">LIRE</span></button>
+    <button class="dock-btn" type="button" id="dk-stop" title="Arrêter"><span class="dk-ic" id="dk-stop-ic"></span></button>
+    <button class="dock-btn" type="button" id="dk-recul" title="Reculer de 30 s" hidden><span class="dk-txt">-30</span></button>
+    <button class="dock-btn" type="button" id="dk-avance" title="Avancer de 30 s" hidden><span class="dk-txt">+30</span></button>
+    <button class="dock-btn voix-avatar" type="button" id="dk-voix" title="Choisir la voix"><span id="dk-voix-txt">✨</span><span class="dock-tag" id="dk-voix-tag">FR</span></button>
+    <button class="dock-btn" type="button" id="dk-vitesse" title="Vitesse de lecture"><span class="dk-txt" id="dk-vitesse-txt">1×</span></button>
+    <button class="dock-btn" type="button" id="dk-mini" title="Lire sur Google Mini" aria-label="Lire sur Google Mini"><span class="dk-ic" id="dk-mini-ic"></span><span class="dock-tag" id="dk-mini-tag">MINI</span></button>
+    <button class="dock-close" type="button" id="dk-fermer" title="Fermer le livre"><span class="dk-ic" id="dk-fermer-ic"></span></button>
+  </div>
+  <div class="lv-entete-droite">
+    <div class="lv-seg lv-seg-traduire" id="lv-traduire-barre" hidden role="group" aria-label="Traduction">
+      <select id="lv-moteur-trad" title="Moteur de traduction (Google rapide ou Gemini naturel, 100 % gratuit avec repli automatique)" style="background:transparent; color:inherit; border:none; font-size:11px; font-weight:700; padding:0 4px 0 8px; cursor:pointer; outline:none;">
+        <option value="google" style="background:#1c1917; color:#f5f5f4;">Google</option>
+        <option value="gemini" style="background:#1c1917; color:#f5f5f4;">Gemini</option>
+      </select>
+      <button type="button" id="lv-traduire" title="Traduire automatiquement ce chapitre en français (gratuit)">TRADUIRE</button>
+    </div>
+
+    <input type="search" id="lv-recherche" class="lv-recherche" placeholder="Rechercher un livre…" autocomplete="off">
+    <button class="lv-rond" type="button" id="lv-btn-actualiser" title="Actualiser la bibliothèque" aria-label="Actualiser">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+    <button class="lv-rond" type="button" id="lv-btn-cfg" title="Dossier de la bibliothèque" aria-label="Réglages">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="lv-cfg" id="lv-cfg" hidden>
+  <label for="lv-cfg-input">Dossier de la bibliothèque (vide = détection automatique de <b>plex\Livres</b> sur les lecteurs). Écritures limitées aux jaquettes .jpeg, aux dossiers de catégorie et aux déplacements de livres, uniquement dans ce dossier ; rien n’est jamais supprimé.</label>
+  <div class="lv-cfg-ligne">
+    <input type="text" id="lv-cfg-input" class="lv-recherche" placeholder="Ex. le partage réseau plex\Livres">
+    <button class="lv-pilule claire" type="button" id="lv-cfg-sauver">Enregistrer</button>
+  </div>
+  <span class="lv-doux" id="lv-cfg-msg"></span>
+</section>
+
+<aside class="lv-laterale" id="lv-laterale" aria-label="Dossiers de la bibliothèque"></aside>
+
+<main class="lv-contenu" id="lv-contenu"><p class="lv-doux lv-centre">Chargement…</p></main>
+
+<nav class="lv-onglets" id="lv-onglets" aria-label="Catégories" hidden>
+  <button type="button" class="lv-onglet actif" data-filtre="tous">TOUS</button>
+  <button type="button" class="lv-onglet" data-filtre="audio">AUDIO</button>
+  <button type="button" class="lv-onglet" data-filtre="epub">EPUB</button>
+  <button type="button" class="lv-onglet" data-filtre="pdf">PDF</button>
+</nav>
+
+<div class="lecteur-voix" id="lv-menu-voix" hidden></div>
+<div class="lecteur-mini" id="lv-mini" hidden role="dialog" aria-label="Lire sur Google Mini">
+  <div class="lv-mini-entete">
+    <span id="lv-mini-nom"></span>
+    <div class="lv-mini-entete-actions">
+      <button type="button" class="lv-mini-x" id="lv-mini-chercher" title="Rechercher les enceintes Google sur le réseau" aria-label="Rechercher sur le réseau">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      </button>
+      <button type="button" class="lv-mini-x" id="lv-mini-fermer" aria-label="Fermer">✕</button>
+    </div>
+  </div>
+  <div class="lv-mini-select-wrap" id="lv-mini-select-wrap" hidden>
+    <select id="lv-mini-appareil" aria-label="Choisir une enceinte Google / Chromecast"></select>
+  </div>
+  <div class="lv-mini-info" id="lv-mini-info">Prêt à lire sur le Mini</div>
+  <div class="lv-mini-livre" id="lv-mini-livre" hidden></div>
+<div class="lv-mini-reglage" id="lv-mini-reglage-pos" hidden>
+<label for="lv-mini-pos">Position <output id="lv-mini-pos-val">0:00 / --:--</output></label>
+<input type="range" id="lv-mini-pos" min="0" max="1000" step="1" value="0" title="Déplacer la lecture sur l'enceinte Google">
+</div>
+<div class="lv-mini-reglage" id="lv-mini-reglage">
+<label for="lv-mini-precharge">Préchargement <output id="lv-mini-precharge-val">6 s</output></label>
+<input type="range" id="lv-mini-precharge" min="1" max="10" step="1" value="6" title="Secondes d'avance avant la fin de la ligne : la suite de la voix (et le chapitre suivant) est prête avant d'être lue">
+<div class="lv-mini-diag" id="lv-mini-diag" hidden></div>
+</div>
+<div class="lv-mini-reglage" id="lv-mini-reglage-vol">
+<label for="lv-mini-vol">Volume enceinte <output id="lv-mini-vol-val">—</output></label>
+<input type="range" id="lv-mini-vol" min="0" max="100" step="5" value="50" title="Régler directement le volume de l'enceinte Google Mini (0 à 100 %)">
+</div>
+  <div class="lv-mini-boutons">
+    <button type="button" class="lv-mini-btn clair" id="lv-mini-lecture">▶ Lire sur le Mini</button>
+    <button type="button" class="lv-mini-btn" id="lv-mini-pause" hidden>⏸ Pause</button>
+    <div class="lv-mini-sauts" id="lv-mini-sauts" hidden>
+      <button type="button" class="lv-mini-btn" id="lv-mini-precedent" title="Reculer de 30 secondes" hidden>−30 s</button>
+      <button type="button" class="lv-mini-btn" id="lv-mini-suivant" title="Chapitre suivant" hidden>⏭ Chapitre suivant</button>
+    </div>
+    <button type="button" class="lv-mini-btn" id="lv-mini-stop" title="Arrêter la lecture sur le Mini" hidden>■ Arrêter</button>
+  </div>
+</div>
+<div class="lv-toast" id="lv-toast"></div>
+<div class="lv-menu-dep" id="lv-menu-dep" hidden></div>
+<input type="file" id="lv-fichier-couv" accept="image/*" hidden>
+
+<script src="livres.js"></script>
+</body>
+</html>
