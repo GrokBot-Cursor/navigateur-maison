@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Tuile « Livres » maison, dans l'esprit de la tuile Cafeyn : grand L serif noir sur fond blanc cassé -->
+  <rect width="128" height="128" rx="18" fill="#16181c"/>
+  <rect x="8" y="8" width="112" height="112" rx="12" fill="#ded0b9"/>
+  <path fill="#2a2421" d="M35 28H74V33C67.5 33.4 65.5 35.6 65.5 42V88.5H81C87.5 88.5 90.5 84 92.6 73.5H97L94.6 97H35V92C41.5 91.6 43.5 89.4 43.5 83V42C43.5 35.6 41.5 33.4 35 33Z"/>
+</svg>
