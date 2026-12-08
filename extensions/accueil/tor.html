@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Tor - Redirection</title>
+<style>
+body { background: #000; color: #fff; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
+.card { background: #16181c; border: 1px solid #2f3336; border-radius: 12px; padding: 24px; max-width: 450px; }
+button { background: #fff; color: #000; border: none; border-radius: 20px; padding: 10px 20px; font-weight: 700; cursor: pointer; margin-top: 15px; }
+</style></head>
+<body>
+<div class="card">
+  <h2>Navigation Tor Sécurisée</h2>
+  <p id="msg">Ouverture de la fenêtre privée Tor en cours...</p>
+  <button id="btn" onclick="ouvrir()">Ouvrir la fenêtre Tor</button>
+</div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const aller = params.get('aller') || '';
+let urlJeton = params.get('jeton') || '';
+
+async function ouvrir() {
+  document.getElementById('msg').textContent = 'Connexion à Tor en cours...';
+  try {
+    if (!urlJeton && typeof chrome !== 'undefined' && chrome.storage && chrome.storage.session) {
+      try {
+        const s = await chrome.storage.session.get('jetonService');
+        if (s && s.jetonService) urlJeton = s.jetonService;
+      } catch (_) {}
+    }
+    const srv = 'http://127.0.0.1:9223';
+    const entetes = { 'Content-Type': 'application/json' };
+    if (urlJeton) entetes['X-Jeton-Page'] = urlJeton;
+    const rep = await fetch(srv + '/tor/ouvrir', {
+      method: 'POST',
+      headers: entetes,
+      body: JSON.stringify(aller ? { url: aller } : {})
+    });
+    if (!rep.ok) throw new Error('HTTP ' + rep.status);
+    document.getElementById('msg').textContent = 'Fenêtre Tor ouverte avec succès.';
+    setTimeout(() => window.close(), 1200);
+  } catch (e) {
+    document.getElementById('msg').textContent = 'Erreur ouverture Tor : ' + e.message;
+  }
+}
+ouvrir();
+</script>
+</body></html>
