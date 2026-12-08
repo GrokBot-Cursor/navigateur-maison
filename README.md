@@ -4,7 +4,20 @@ Un navigateur pour Windows 11, basé sur **Ungoogled Chromium**, avec une page d
 
 Tout tourne sur ton PC. Un petit service local (sur `127.0.0.1`, jamais ouvert au réseau) fait le lien entre le navigateur et tes appareils. Aucune API payante n'est utilisée, et rien n'est envoyé, publié ou acheté sans ton clic.
 
-![Comment tout s'assemble](docs/images/architecture.png)
+```mermaid
+flowchart TB
+    NAV["<b>Navigateur (Ungoogled Chromium)</b><br/>Page d'accueil maison et ses modules<br/>Guide TV, médias, Amazon, livres, actu<br/>Carte Grok Bot, bloqueur de pub, Tor<br/>Scripts maison (Tampermonkey)<br/>Assistant de premier démarrage"]
+    SVC["<b>Service local (pilote.py)</b><br/>127.0.0.1:9223, jeton local chiffré (DPAPI)<br/>Pilote le navigateur par DevTools<br/>Lit et écrit la configuration locale<br/>Relais vers la Freebox et les médias<br/>Ouvre Edge quand un site l'exige"]
+    FBX["<b>Freebox</b><br/>API officielle appairée<br/>Téléchargements, TV, réseau<br/>WireGuard, état en direct"]
+    MED["<b>Médias</b><br/>Plex, Overseerr<br/>qBittorrent, Sonarr, Radarr<br/>Tautulli (tes adresses)"]
+    EDGE["<b>Microsoft Edge</b><br/>Sites avec DRM (Netflix...)<br/>Sites bloqués par Cloudflare<br/>Diffusion Chromecast"]
+    GROK["<b>Grok Bot et Grok</b><br/>Appli Grok Bot (grokbot://)<br/>Version web en repli<br/>Voix et images xAI"]
+    NAV <-->|"API locale"| SVC
+    SVC --> FBX
+    SVC --> MED
+    SVC --> EDGE
+    SVC --> GROK
+```
 
 ## Sommaire
 1. [Fonctions principales](#fonctions-principales)
@@ -47,7 +60,18 @@ Tout tourne sur ton PC. Un petit service local (sur `127.0.0.1`, jamais ouvert a
 - Fonds d'écran générés par IA (Grok Imagine ou Gemini, avec ta propre clé, quotas gratuits).
 - Outils pour X : rédaction de posts, téléchargement de vidéos (sur ton clic).
 
-![Carte Grok Bot](docs/images/carte-grok-bot.png)
+```mermaid
+flowchart TD
+    A["<b>Carte Grok Bot</b> de la page d'accueil"] --> B["Menu des bots<br/>par exemple Optimus"]
+    B --> C["Champ « Demander à Grok Bot... »<br/>et bouton micro"]
+    C --> D{"Ouvrir Grok Bot dans"}
+    D -->|"Appli PC"| E["Appli Grok Bot<br/>texte pré-rempli"]
+    D -->|"Web"| F["Version web<br/>texte pré-rempli"]
+    E --> G["Ligne d'état :<br/>« Ouvert dans l'appli, Optimus »<br/>Rien ne s'est ouvert ? Ouvrir sur le web"]
+    F --> G
+    G --> H["Tu envoies toi-même le message"]
+    R["Roue crantée<br/>Appli PC / Web<br/>Ajouter un bot (nom + id)"] -.-> D
+```
 
 ## Sites protégés : la fenêtre Edge
 
@@ -57,11 +81,20 @@ Certains sites ne fonctionnent pas dans Ungoogled Chromium :
 
 Pour ces sites, le navigateur **bascule automatiquement sur une fenêtre Microsoft Edge** (installé avec Windows) qui ouvre la même adresse. La détection se fait une seule fois par onglet. Rien n'est contourné : si le site demande une connexion, tu te connectes toi-même dans Edge.
 
-![Bascule automatique sur Edge](docs/images/bascule-edge.png)
+```mermaid
+flowchart LR
+    A["<b>1. Tu ouvres le site</b><br/>dans le navigateur maison<br/>(Chromium sans Google)"] --> B["<b>2. Détection</b><br/>Lecture protégée par DRM<br/>ou défi Cloudflare bloquant<br/>(une seule fois par onglet)"]
+    B --> C["<b>3. Fenêtre Edge</b><br/>Le site s'ouvre dans Edge<br/>avec la même adresse<br/>Edge est déjà dans Windows"]
+```
 
 ## Installation pas à pas
 
-![Installation en 4 étapes](docs/images/installation.png)
+```mermaid
+flowchart LR
+    A["<b>1. Lancer le Setup</b><br/>NavigateurMaison-V1.1-Setup.exe<br/>SmartScreen : Informations<br/>complémentaires, puis Exécuter"] --> B["<b>2. Choisir le dossier</b><br/>Par défaut dans ton dossier<br/>AppData Local NavigateurMaison<br/>Bouton Installer"]
+    B --> C["<b>3. Installation auto</b><br/>Python, service local, jeton<br/>chiffré, raccourcis Bureau<br/>et tâche de démarrage"]
+    C --> D["<b>4. Assistant</b><br/>Premier lancement guidé<br/>Chaque étape a « Passer »<br/>Tout se règle ensuite"]
+```
 
 1. **Télécharge** `NavigateurMaison-V1.1-Setup.exe` depuis la page des versions (Releases).
 2. **Lance-le.** Si Windows affiche « Windows a protégé votre ordinateur », clique sur **Informations complémentaires**, puis **Exécuter quand même**.
@@ -77,7 +110,18 @@ Tu peux relancer l'installation autant de fois que tu veux : ce qui est déjà e
 
 L'assistant te guide étape par étape. Chaque étape a un bouton **Passer**, et tu peux le relancer plus tard depuis les Réglages.
 
-![Étapes de l'assistant](docs/images/assistant-etapes.png)
+```mermaid
+flowchart TB
+    subgraph G1["Première partie"]
+        direction TB
+        S1["N1 · Agent IA (guidé ou non)"] --> S2["Profil"] --> S3["N2 · Services"] --> S4["N3 · NAS"] --> S5["Freebox (appairage sur l'écran de la box)"] --> S6["N4 · Box & TV"] --> S7["Gemini (gratuit)"] --> S8["Spotify"] --> S9["TMDb"]
+    end
+    subgraph G2["Seconde partie"]
+        direction TB
+        T1["N5 · Mots de passe"] --> T2["N6 · Anti-pub"] --> T3["N7 · Livres & Cafeyn"] --> T4["N11 · FFmpeg"] --> T5["N8 · Dossier vocal"] --> T6["N9 · Voix (console xAI, compte X)"] --> T7["N10 · Aide"] --> T8["<b>N12 · Grok Bot</b>"] --> T9["Récapitulatif"]
+    end
+    S9 --> T1
+```
 
 - **Profil** : ton prénom ou pseudo, utilisé dans les textes du navigateur.
 - **Services, NAS, Box & TV** : adresses de tes services (Plex, Overseerr, qBittorrent...) et de ton NAS.
