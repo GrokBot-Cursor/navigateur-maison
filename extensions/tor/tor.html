@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Tor</title>
+<link rel="icon" href="icones/icone-32.png"><link rel="stylesheet" href="tor.css"></head>
+<body id="page-tor">
+<main>
+  <h1><img src="icones/icone-48.png" alt="" width="40" height="40"> Tor <span id="etat-pastille" class="pastille">…</span></h1>
+  <p class="doux">Fenêtre privée du Navigateur maison. <strong>Toutes les fenêtres privées</strong> passent par Tor ; les fenêtres normales restent en direct. Si Tor est arrêté, les pages privées ne chargent pas (aucun chargement en direct).</p>
+  <form id="recherche" autocomplete="off"><input id="q" type="search" placeholder="Rechercher avec DuckDuckGo ou saisir une adresse" autofocus><button class="pilule claire">Aller</button></form>
+  <section class="boite">
+    <h2>Pays de sortie</h2>
+    <p>Actuellement : <strong id="pays-sortie">…</strong></p>
+    <div class="ligne"><label for="pays">Choisir</label><select id="pays"></select><span id="pays-msg" class="doux"></span></div>
+  </section>
+  <section class="boite">
+    <h2>Vérifier</h2>
+    <div class="ligne"><button id="verifier" class="pilule">Est-ce que je passe par Tor ?</button><span id="verif-msg"></span></div>
+    <p class="doux petit">Demande à check.torproject.org ; seule la réponse oui/non est affichée.</p>
+  </section>
+  <p class="avert">Ce n'est pas le Tor Browser : ton adresse IP est cachée, mais l'empreinte du navigateur (écran, polices, carte graphique…) est bien moins protégée. Pour un vrai anonymat, utilise le Tor Browser officiel.</p>
+</main>
+<script src="commun.js"></script><script src="tor.js"></script>
+</body></html>

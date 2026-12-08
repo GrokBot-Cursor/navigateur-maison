@@ -1,0 +1,18 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #0d0614; color: #e7e9ea; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 24px; }
+h1 { display: flex; align-items: center; gap: 14px; font-size: 34px; margin: 0 0 8px; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+.doux { color: #9a8fa8; } .petit { font-size: 12px; }
+.pastille { font-size: 13px; font-weight: 600; border-radius: 999px; padding: 4px 12px; border: 1px solid #4b2d63; }
+.pastille.ok { background: #3c1f55; color: #e0c8f2; } .pastille.ko { background: #4a1414; color: #ffb4b4; border-color: #7a2020; }
+#recherche { display: flex; gap: 8px; margin: 22px 0; background: #1d1228; border: 1px solid #4b2d63; border-radius: 999px; padding: 5px 6px 5px 18px; }
+#recherche input { flex: 1; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; outline: none; }
+.boite { border: 1px solid #3a2550; border-radius: 16px; padding: 14px 18px; margin: 14px 0; }
+.ligne { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+select { background: #1d1228; color: inherit; border: 1px solid #4b2d63; border-radius: 999px; padding: 6px 12px; font: inherit; }
+.pilule { border: 1px solid #7d4698; border-radius: 999px; background: none; color: inherit; padding: 7px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.pilule.claire { background: #b07fd0; color: #12081a; border-color: #b07fd0; }
+.avert { border-left: 3px solid #e3b341; padding: 8px 12px; background: #1d1608; border-radius: 6px; font-size: 14px; }
