@@ -1,0 +1,21 @@
+:root { color-scheme: dark; }
+body { margin: 0; width: 320px; background: #000; color: #e7e9ea; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #2f3336; }
+h1 { flex: 1; margin: 0; font-size: 15px; font-weight: 700; }
+section { padding: 12px 14px; border-bottom: 1px solid #2f3336; }
+.site { font-weight: 700; font-size: 13px; word-break: break-all; color: #1d9bf0; }
+.chiffre { color: #71767b; margin: 4px 0 10px; }
+.chiffre strong, .discret strong { color: #e7e9ea; }
+.liste { display: flex; flex-direction: column; gap: 8px; }
+.element-script { display: flex; align-items: center; justify-content: space-between; background: #16181c; padding: 8px 10px; border-radius: 8px; border: 1px solid #2f3336; }
+.nom-script { font-weight: 600; font-size: 12px; }
+.desc-script { font-size: 11px; color: #71767b; }
+.discret { color: #71767b; display: flex; flex-direction: column; gap: 6px; }
+button.lien { border: 0; padding: 4px 0; color: #1d9bf0; background: transparent; cursor: pointer; text-align: left; font-size: 12px; }
+button.lien:hover { text-decoration: underline; }
+.interrupteur { position: relative; width: 34px; height: 18px; flex-shrink: 0; }
+.interrupteur input { opacity: 0; width: 0; height: 0; }
+.interrupteur span { position: absolute; inset: 0; border-radius: 20px; background: #333639; transition: .15s; cursor: pointer; }
+.interrupteur span::before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; border-radius: 50%; background: #e7e9ea; transition: .15s; }
+.interrupteur input:checked + span { background: #1d9bf0; }
+.interrupteur input:checked + span::before { transform: translateX(16px); }
