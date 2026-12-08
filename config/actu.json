@@ -1,0 +1,102 @@
+{
+  "sources": [
+    {
+      "id": "univers-freebox",
+      "nom": "Univers Freebox",
+      "url": "https://www.universfreebox.com/feed",
+      "categorie": "Freebox",
+      "icone": "https://www.universfreebox.com/favicon.ico",
+      "actif": true
+    },
+    {
+      "id": "freebox-dev",
+      "nom": "Freebox Dev Blog",
+      "url": "https://dev.freebox.fr/blog/?feed=rss2&cat=1",
+      "categorie": "Freebox",
+      "icone": "https://www.free.fr/favicon.ico",
+      "actif": true
+    },
+    {
+      "id": "numerama",
+      "nom": "Numerama",
+      "url": "https://www.numerama.com/feed/",
+      "categorie": "Tech",
+      "icone": "https://www.numerama.com/favicon.ico",
+      "actif": true
+    },
+    {
+      "id": "frandroid",
+      "nom": "Frandroid",
+      "url": "https://www.frandroid.com/feed",
+      "categorie": "Tech",
+      "icone": "https://images.frandroid.com/wp-content/uploads/2019/12/cropped-flarge-60x60.png",
+      "actif": true
+    },
+    {
+      "id": "lemonde",
+      "nom": "Le Monde",
+      "url": "https://www.lemonde.fr/rss/une.xml",
+      "categorie": "Actu",
+      "icone": "https://www.lemonde.fr/favicon.ico",
+      "actif": true
+    },
+    {
+      "id": "clubic",
+      "nom": "Clubic",
+      "url": "https://www.clubic.com/feed/news.rss",
+      "categorie": "Tech",
+      "icone": "https://www.clubic.com/favicon.ico",
+      "actif": true
+    },
+    {
+      "id": "x-free-telecoms",
+      "nom": "𝕏 / Free & Télécoms",
+      "url": "https://news.google.com/rss/search?q=site:x.com+(Freebox+OR+Free_1337+OR+UniversFreebox)&hl=fr&gl=FR&ceid=FR:fr",
+      "categorie": "𝕏",
+      "icone": "https://abs.twimg.com/favicons/twitter.3.ico",
+      "actif": true
+    },
+    {
+      "id": "x-tech-ia",
+      "nom": "𝕏 / Tech & IA (Grok)",
+      "url": "https://news.google.com/rss/search?q=site:x.com+(Grok+OR+OpenAI+OR+Gemini+OR+xAI)&hl=fr&gl=FR&ceid=FR:fr",
+      "categorie": "𝕏",
+      "icone": "https://abs.twimg.com/favicons/twitter.3.ico",
+      "actif": true
+    }
+  ],
+  "comptes": [
+    {
+      "id": "compte-uf",
+      "nom": "Univers Freebox",
+      "handle": "@UniversFreebox",
+      "description": "Actualités des offres Free, Freebox Ultra et communauté",
+      "url": "https://x.com/UniversFreebox",
+      "feed_url": "https://www.universfreebox.com/feed",
+      "actif": true
+    },
+    {
+      "id": "compte-freebox-dev",
+      "nom": "Freebox Dev Blog",
+      "handle": "@FreeboxDev",
+      "description": "Mises à jour du firmware Freebox Server et Freebox OS",
+      "url": "https://dev.freebox.fr/blog/",
+      "feed_url": "https://dev.freebox.fr/blog/?feed=rss2&cat=1",
+      "actif": true
+    },
+    {
+      "id": "compte-free-1337",
+      "nom": "Free 1337",
+      "handle": "@Free_1337",
+      "description": "Supervision et communications officielles réseau Free",
+      "url": "https://x.com/Free_1337",
+      "actif": true
+    }
+  ],
+  "tendances": {
+    "url": "https://trends.google.fr/trending/rss?geo=FR",
+    "actif": true,
+    "pays": "FR"
+  },
+  "cache_duree_secondes": 600
+}
