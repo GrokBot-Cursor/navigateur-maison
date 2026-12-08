@@ -1,0 +1,48 @@
+{
+  "qbittorrent": {
+    "actif": true,
+    "url": ""
+  },
+  "plex": {
+    "actif": true,
+    "url": "",
+    "web_url": "",
+    "jeton": ""
+  },
+  "overseerr": {
+    "actif": true,
+    "url": "",
+    "cle_api": ""
+  },
+  "tautulli": {
+    "actif": true,
+    "url": "",
+    "cle_api": ""
+  },
+  "c411": {
+    "actif": true,
+    "url": "https://c411.org",
+    "recherche_url": "https://c411.org/torrents?search=",
+    "cle_api": ""
+  },
+  "radarr": {
+    "actif": true,
+    "url": "",
+    "cle_api": ""
+  },
+  "sonarr": {
+    "actif": true,
+    "url": "",
+    "cle_api": ""
+  },
+  "lidarr": {
+    "actif": true,
+    "url": "",
+    "cle_api": ""
+  },
+  "readarr": {
+    "actif": true,
+    "url": "",
+    "cle_api": ""
+  }
+}

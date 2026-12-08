@@ -1,0 +1,14 @@
+{
+  "surveillance": true,
+  "intervalle_s": 3,
+  "commit_auto": true,
+  "delai_commit_s": 15,
+  "recharger_modules": true,
+  "relancer_service": true,
+  "github": {
+    "actif": false,
+    "depot": "",
+    "branche": "main",
+    "note": "Prévu pour le lot 3, après validation de la procédure locale. Laisser actif à false."
+  }
+}
